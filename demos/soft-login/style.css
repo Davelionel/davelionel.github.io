@@ -191,3 +191,8 @@ input:focus {
   color: #8a86a3;
   text-decoration: none;
 }
+
+html,
+body {
+  overflow-x: clip;
+}

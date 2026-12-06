@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View code · dl.designit.tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:#0c0b12;color:#ecebf3;font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:600 14px 'JetBrains Mono',monospace;color:#c4a1ff;text-decoration:none}
+h1{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.02em;margin:14px 0 6px}
+.lead{color:#a09cb4;font-size:15px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+.links a{padding:11px 16px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid #3a3552;color:#ecebf3}
+.links a.demo{background:#ecebf3;color:#0c0b12;border-color:#ecebf3}
+.file{background:#15131f;border:1px solid #26233a;border-radius:16px;margin-bottom:18px;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 18px;border-bottom:1px solid #26233a;font:600 14px 'JetBrains Mono',monospace;color:#c9c6dd}
+.copy{border:0;border-radius:10px;padding:9px 16px;background:#c4a1ff;color:#160d2a;font:700 14px Inter,sans-serif;cursor:pointer;min-width:92px}
+.copy.ok{background:#7ee0a8}
+pre{margin:0;padding:16px 18px;max-height:420px;overflow:auto;font:500 13px/1.6 'JetBrains Mono',monospace;color:#d7d4ea;white-space:pre;tab-size:2}
+.err{color:#ff8fa3}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a class="brand" href="./">&lt;dl/&gt; dl.designit.tech</a><a class="brand" href="./">← All components</a></div>
+  <h1 id="title">Code</h1>
+  <p class="lead">Copy the 3 files into one folder, then open index.html. That's it.</p>
+  <div class="links"><a class="demo" id="demo" href="#">Live demo</a><a id="zip" href="#" download>Download .zip</a></div>
+  <div id="files"></div>
+</main>
+<script>
+{
+const NAMES = {'soft-login':'Soft Clay Login','glass-signup':'Glass Sign Up','lamp-signup':'Pull-Cord Lamp Sign Up','arc-lamp-login':'Arc Lamp Login'};
+const c = new URLSearchParams(location.search).get('c');
+const box = document.getElementById('files');
+if (!NAMES[c]) {
+  box.innerHTML = '<p class="err">Component not found. <a href="./" style="color:#c4a1ff">See all components</a></p>';
+} else {
+  document.getElementById('title').textContent = NAMES[c];
+  document.title = NAMES[c] + ' · code · dl.designit.tech';
+  document.getElementById('demo').href = 'demos/' + c + '/';
+  document.getElementById('zip').href = 'downloads/' + c + '.zip';
+  ['index.html', 'style.css', 'script.js'].forEach(name => {
+    const f = document.createElement('section');
+    f.className = 'file';
+    f.innerHTML = '<div class="head"><span></span><button class="copy">Copy</button></div><pre></pre>';
+    f.querySelector('span').textContent = name;
+    const pre = f.querySelector('pre');
+    const btn = f.querySelector('.copy');
+    box.appendChild(f);
+    fetch('demos/' + c + '/' + name).then(r => r.ok ? r.text() : Promise.reject()).then(t => { pre.textContent = t; })
+      .catch(() => { pre.textContent = 'Could not load this file.'; pre.classList.add('err'); });
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.textContent); }
+      catch (e) {   // fallback for in-app browsers
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand('copy'); } catch (e2) {}
+      }
+      btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+    });
+  });
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc Lamp Login · dl.designit.tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="lamp">
+    <svg class="arc" viewBox="0 0 420 520" aria-hidden="true">
+      <defs><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#8d8d96"/><stop offset=".5" stop-color="#f1f1f5"/><stop offset="1" stop-color="#8d8d96"/></linearGradient></defs>
+      <path d="M60 500 C40 260 120 70 330 60" fill="none" stroke="url(#steel)" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="60" cy="505" rx="52" ry="12" fill="#2a2a30"/>
+      <ellipse cx="60" cy="500" rx="52" ry="12" fill="url(#steel)"/>
+    </svg>
+    <div class="head">
+      <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M60 4 C26 6 10 32 6 62 L114 62 C110 32 94 6 60 4Z" fill="#cfcfd6"/><path d="M60 4 C40 6 26 24 20 62 L40 62 C42 30 50 10 60 4Z" fill="#fff" opacity=".55"/><rect x="4" y="58" width="112" height="7" rx="3.5" fill="#9a9aa3"/></svg>
+      <div class="glow"></div>
+      <div class="chain" id="chain"><span class="pull"></span></div>
+    </div>
+  </div>
+  <div class="beam"></div>
+  <p class="hint" id="hint">Tap the chain 💡</p>
+
+  <form class="card" id="form" novalidate>
+    <h1>Welcome back.</h1>
+    <p class="sub">Dim the lights, sign in.</p>
+    <input type="email" id="email" placeholder="Email" autocomplete="email">
+    <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+    <div class="row"><label><input type="checkbox" checked> Remember me</label><a href="#">Forgot?</a></div>
+    <button type="submit" class="btn" id="btn">Sign in</button>
+    <p class="tip">Move your finger or mouse to change the light 🎨</p>
+  </form>
+</div>
+<a class="credit" href="https://www.instagram.com/dl.designit.tech/">&lt;dl/&gt; dl.designit.tech</a>
+<script src="script.js"></script>
+</body>
+</html>

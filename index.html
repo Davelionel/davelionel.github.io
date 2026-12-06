@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
 body{background:#0c0b12;color:#ecebf3;font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
 .wrap{max-width:1040px;margin:0 auto;padding:48px max(5vw,16px) 64px}
 .brand{font:600 15px 'JetBrains Mono',monospace;color:#c4a1ff}
@@ -22,7 +23,7 @@ h1{font-size:clamp(36px,6vw,58px);font-weight:800;letter-spacing:-.03em;line-hei
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .tags span{font:600 12px 'JetBrains Mono',monospace;color:#c4a1ff;background:#c4a1ff1a;border-radius:999px;padding:3px 10px}
 .btns{display:flex;gap:10px;margin-top:auto;padding-top:16px;flex-wrap:wrap}
-.btns a{flex:1;min-width:140px;text-align:center;padding:13px 16px;border-radius:14px;font-weight:600;text-decoration:none}
+.btns a{flex:1;min-width:0;white-space:nowrap;text-align:center;padding:13px 10px;border-radius:14px;font-weight:600;text-decoration:none}
 .demo{background:#ecebf3;color:#0c0b12}
 .dl{border:1px solid #3a3552;color:#ecebf3}
 .btns a:hover{filter:brightness(1.1)}
@@ -34,24 +35,42 @@ footer a{color:#c4a1ff;text-decoration:none}
 <main class="wrap">
   <div class="brand">&lt;dl/&gt; dl.designit.tech</div>
   <h1>Free UI code,<br>ready to use.</h1>
-  <p class="lead">The components from my videos. Try the live demo, then download the HTML, CSS and JS. Responsive, no framework.</p>
+  <p class="lead">The components from my videos. Try the live demo, then copy or download the HTML, CSS and JS. Responsive, no framework.</p>
   <div class="grid">
     <article class="card">
-      <img src="assets/soft-login.jpg" alt="Soft clay login form preview" loading="lazy">
+      <img src="assets/lamp-signup.jpg" alt="Pull-Cord Lamp Sign Up preview" loading="lazy">
+      <div class="body">
+        <h2>Pull-Cord Lamp Sign Up</h2>
+        <p>Pull the cord to turn the light on and reveal the sign up form. Works with touch.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+        <div class="btns"><a class="demo" href="demos/lamp-signup/">Live demo</a><a class="dl" href="code.html?c=lamp-signup">View code</a><a class="dl" href="downloads/lamp-signup.zip" download>.zip</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="assets/arc-lamp-login.jpg" alt="Arc Lamp Login preview" loading="lazy">
+      <div class="body">
+        <h2>Arc Lamp Login</h2>
+        <p>Tap the chain, then move to change the light colour. The whole card follows.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+        <div class="btns"><a class="demo" href="demos/arc-lamp-login/">Live demo</a><a class="dl" href="code.html?c=arc-lamp-login">View code</a><a class="dl" href="downloads/arc-lamp-login.zip" download>.zip</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="assets/soft-login.jpg" alt="Soft Clay Login preview" loading="lazy">
       <div class="body">
         <h2>Soft Clay Login</h2>
         <p>Log in ↔ sign up in one card, sliding toggle, soft inputs, validation and success state.</p>
         <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
-        <div class="btns"><a class="demo" href="demos/soft-login/">Live demo</a><a class="dl" href="downloads/soft-login.zip" download>Download .zip</a></div>
+        <div class="btns"><a class="demo" href="demos/soft-login/">Live demo</a><a class="dl" href="code.html?c=soft-login">View code</a><a class="dl" href="downloads/soft-login.zip" download>.zip</a></div>
       </div>
     </article>
     <article class="card">
-      <img src="assets/glass-signup.jpg" alt="Glassmorphism sign up form preview" loading="lazy">
+      <img src="assets/glass-signup.jpg" alt="Glass Sign Up preview" loading="lazy">
       <div class="body">
         <h2>Glass Sign Up</h2>
         <p>Pastel glassmorphism sign up with plan picker, checkbox, log in mode and validation.</p>
         <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
-        <div class="btns"><a class="demo" href="demos/glass-signup/">Live demo</a><a class="dl" href="downloads/glass-signup.zip" download>Download .zip</a></div>
+        <div class="btns"><a class="demo" href="demos/glass-signup/">Live demo</a><a class="dl" href="code.html?c=glass-signup">View code</a><a class="dl" href="downloads/glass-signup.zip" download>.zip</a></div>
       </div>
     </article>
   </div>

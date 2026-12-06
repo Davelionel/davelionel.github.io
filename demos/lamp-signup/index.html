@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull-Cord Lamp Sign Up · dl.designit.tech</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene">
+  <div class="lamp">
+    <div class="wire"></div>
+    <svg class="shade" viewBox="0 0 200 110" aria-hidden="true">
+      <defs>
+        <linearGradient id="sh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a342c"/><stop offset="1" stop-color="#16130f"/></linearGradient>
+        <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#6b5d48"/><stop offset=".5" stop-color="#cdb48a"/><stop offset="1" stop-color="#6b5d48"/></linearGradient>
+      </defs>
+      <rect x="90" y="0" width="20" height="14" rx="3" fill="#2b2620"/>
+      <path d="M100 12 C40 14 14 60 8 100 L192 100 C186 60 160 14 100 12Z" fill="url(#sh)"/>
+      <rect x="6" y="96" width="188" height="8" rx="4" fill="url(#rim)"/>
+    </svg>
+    <div class="bulb"></div>
+    <div class="cord" id="cord"><span class="knob" id="knob"></span></div>
+  </div>
+  <div class="cone"></div>
+  <p class="hint" id="hint">Pull the cord 💡</p>
+
+  <form class="card" id="form" novalidate>
+    <h1>Create your account</h1>
+    <p class="sub">Lights on. Let's get you started.</p>
+    <input type="text" id="name" placeholder="Full name" autocomplete="name">
+    <input type="email" id="email" placeholder="Email" autocomplete="email">
+    <input type="password" id="password" placeholder="Password (6+ characters)" autocomplete="new-password">
+    <button type="submit" class="btn" id="btn">Create account</button>
+    <p class="foot">Already have an account? <a href="#">Sign in</a></p>
+  </form>
+</div>
+<a class="credit" href="https://www.instagram.com/dl.designit.tech/">&lt;dl/&gt; dl.designit.tech</a>
+<script src="script.js"></script>
+</body>
+</html>
