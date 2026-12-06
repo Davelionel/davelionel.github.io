@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Sign Up · dl.designit.tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form class="card" id="form" novalidate>
+  <div class="toggle" id="toggle">
+    <span class="pill"></span>
+    <button type="button" class="tab on" data-mode="signup">Sign up</button>
+    <button type="button" class="tab" data-mode="login">Log in</button>
+  </div>
+  <h1 id="title">Create account</h1>
+  <p class="sub" id="sub">Join Pulse in 30 seconds</p>
+  <div class="field" data-signup><div><input type="text" id="name" placeholder="Full name" autocomplete="name"></div></div>
+  <input type="email" id="email" placeholder="Email" autocomplete="email">
+  <input type="password" id="password" placeholder="Password" autocomplete="new-password">
+  <div class="field" data-signup><div><div class="select-wrap"><select id="plan">
+    <option value="" disabled selected>Choose a plan</option>
+    <option>Free</option>
+    <option>Pro plan ✨</option>
+    <option>Team</option>
+  </select></div></div></div>
+  <div class="field" data-signup><div><label class="check" id="terms"><input type="checkbox" id="agree"><span class="box"></span>I agree to the terms</label></div></div>
+  <button type="submit" class="btn" id="btn">Create account</button>
+  <p class="foot"><span id="footText">Already a member?</span> <a id="switch">Log in</a></p>
+</form>
+<a class="credit" href="https://www.instagram.com/dl.designit.tech/">&lt;dl/&gt; dl.designit.tech</a>
+<script src="script.js"></script>
+</body>
+</html>

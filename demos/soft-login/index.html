@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Clay Login · dl.designit.tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form class="card" id="form" novalidate>
+  <div class="toggle" id="toggle">
+    <span class="pill"></span>
+    <button type="button" class="tab on" data-mode="login">Log in</button>
+    <button type="button" class="tab" data-mode="signup">Sign up</button>
+  </div>
+  <h1 id="title">Welcome back</h1>
+  <p class="sub" id="sub">Log in to your Pulse account</p>
+  <div class="field hide" id="nameField"><div><input type="text" id="name" placeholder="Full name" autocomplete="name"></div></div>
+  <input type="email" id="email" placeholder="Email" autocomplete="email" required>
+  <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+  <button type="submit" class="btn" id="btn">Log in</button>
+  <p class="foot"><span id="footText">No account?</span> <a id="switch">Sign up</a></p>
+</form>
+<a class="credit" href="https://www.instagram.com/dl.designit.tech/">&lt;dl/&gt; dl.designit.tech</a>
+<script src="script.js"></script>
+</body>
+</html>
