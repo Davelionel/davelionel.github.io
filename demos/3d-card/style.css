@@ -1,0 +1,46 @@
+:root{--gold:#d8c08a;--w:min(420px,88vw)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%;background:#050507}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f2f1ee;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(70% 45% at 50% 25%,#22222a,#0a0a0d 70%,#050507)}
+.wrap{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:clamp(22px,5vw,34px)}
+
+/* ---------- card ---------- */
+.scene{width:var(--w);aspect-ratio:1.586;perspective:1300px;container-type:inline-size}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .15s ease-out}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:4.8cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ background:radial-gradient(120% 90% at 20% 0%,#3a3a42,#16161a 55%,#0c0c0f);
+ box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12) inset}
+.face:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.sheen{position:absolute;inset:-40%;pointer-events:none;mix-blend-mode:screen;transform:translateX(var(--shine,0px));
+ background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 45%,rgba(190,220,255,.1) 50%,rgba(255,215,170,.1) 55%,transparent 65%)}
+.brand{position:absolute;left:6.7cqw;top:5.7cqw;font-weight:800;font-size:5.2cqw;letter-spacing:.32em;color:#e8e6e1}
+.logo{position:absolute;right:6.7cqw;top:5.5cqw;height:6.5cqw;font-weight:900;font-style:italic;font-size:5.6cqw;color:#e8e6e1;transition:opacity .3s}
+.chip{position:absolute;left:7.6cqw;top:20cqw;width:13.3cqw}
+.nfc{position:absolute;left:23.8cqw;top:21.9cqw;width:5.7cqw}
+.num{position:absolute;left:7.1cqw;top:35.7cqw;font-weight:600;font-size:6.4cqw;letter-spacing:.12em;white-space:pre;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.8)}
+.num i{font-style:normal;color:#5c5c63}
+.lab{position:absolute;font-size:2.4cqw;font-weight:600;letter-spacing:.18em;color:#8b8a86}
+.val{position:absolute;font-size:4cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.val.ph{color:#5c5c63}
+.back{transform:rotateY(180deg)}
+.stripe{position:absolute;left:0;right:0;top:7cqw;height:12.4cqw;background:linear-gradient(#050505,#1b1b1f 60%,#0a0a0a)}
+.sig{position:absolute;left:6.7cqw;top:25.7cqw;width:64cqw;height:10.5cqw;border-radius:1.4cqw;background:repeating-linear-gradient(-45deg,#d9d6cf 0 6px,#cdc9c0 6px 12px)}
+.cvcb{position:absolute;left:72.8cqw;top:25.7cqw;width:20cqw;height:10.5cqw;border-radius:1.4cqw;background:#f3f1ec;color:#111;font-weight:700;font-style:italic;font-size:4.8cqw;letter-spacing:.2em;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .7cqw rgba(216,192,138,.9),0 0 5cqw rgba(216,192,138,.6)}
+.small{position:absolute;left:6.7cqw;top:42cqw;width:70cqw;font-size:2.5cqw;line-height:1.5;color:#7b7a76}
+
+/* ---------- form ---------- */
+form{width:100%}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:#7d7b86;margin:0 0 6px 4px;text-transform:uppercase}
+input{width:100%;height:50px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);margin-bottom:14px;padding:0 16px;
+ font:inherit;font-size:16px;font-weight:500;color:#f2f1ee;letter-spacing:.04em;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#5e5c66}
+input:focus{border-color:rgba(216,192,138,.75);box-shadow:0 0 0 4px rgba(216,192,138,.12)}
+.row{display:flex;gap:14px}.row>div{flex:1;min-width:0}
+button{width:100%;height:54px;border:0;border-radius:14px;cursor:pointer;margin-top:4px;font:inherit;font-size:17px;font-weight:700;color:#1d1606;
+ background:linear-gradient(180deg,#f3e2b8,#c9a55c);box-shadow:0 12px 30px rgba(201,165,92,.25),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .1s,background .3s}
+button:active{transform:scale(.97)}
+button.ok{background:linear-gradient(180deg,#9ff0b8,#2fbf71);color:#04210f}
+.credit{text-align:center;font-size:12px;color:#55535e;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.card,.tilt{transition:none}}
