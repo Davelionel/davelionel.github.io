@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Receipt Printer Checkout · dl.designit.tech</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <section class="panel">
+    <div class="k">CHECKOUT</div>
+    <h1>Your order</h1>
+    <div class="item">
+      <div class="thumb"></div>
+      <div><b>Custom flyer design</b><span>Holiday deal · 1 flyer</span></div>
+      <i>$15.00</i>
+    </div>
+    <div class="total"><span>Total</span><span>$15.00 CAD</span></div>
+    <button id="pay" type="button">Pay $15.00 CAD</button>
+    <p class="note">Demo only — no real payment. Tap the receipt to tear it off.</p>
+  </section>
+
+  <section class="printer-area">
+    <div class="paper-out" id="out">
+      <div class="receipt" id="receipt">
+        <p class="c big">● PULSE STUDIO</p>
+        <p class="c">dl.designit.tech</p>
+        <p class="c">Barrie, ON · Canada</p>
+        <p class="dash"></p>
+        <p class="r"><span>ORDER #<b id="ord">4821</b></span><span id="date"></span></p>
+        <p class="r"><span>TERMINAL 02</span><span id="time"></span></p>
+        <p class="dash"></p>
+        <p class="r strong"><span>Custom flyer design</span><span>$15.00</span></p>
+        <p class="r"><span>&nbsp; Revisions x2</span><span>FREE</span></p>
+        <p class="r"><span>&nbsp; Holiday deal</span><span>APPLIED</span></p>
+        <p class="r"><span>&nbsp; HD print files</span><span>INCL.</span></p>
+        <p class="dash"></p>
+        <p class="r total-line"><span>TOTAL</span><span>$15.00</span></p>
+        <p class="r"><span>CAD</span><span></span></p>
+        <p class="r"><span>PULSE METAL</span><span>**** 2390</span></p>
+        <p class="r"><span>AUTH</span><span id="auth">084112</span></p>
+        <p class="c strong">✓ APPROVED</p>
+        <div class="barcode" id="barcode"></div>
+        <p class="c strong">THANK YOU ✦</p>
+        <p class="c tiny">concept receipt · not a real payment</p>
+      </div>
+    </div>
+    <div class="printer">
+      <div class="slot"></div>
+      <span class="label">PULSE · PAY</span>
+      <span class="led" id="led"></span>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
