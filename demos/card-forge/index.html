@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Forge · dl.designit.tech</title>
+<meta name="claude:search" content="Interactive credit card form demo where a holographic wireframe card gets laser-engraved digit by digit as you type, the chip welds when the expiry is valid, the card flips for the CVC, then taps a holographic payment terminal. Fictional card, nothing is sent.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main class="wrap">
+  <div class="stage" id="stage">
+    <div class="card" id="card">
+      <div class="face front">
+        <div class="metal"><span class="wm">PULSE</span><span class="mtl">METAL</span></div>
+        <div class="wire"></div>
+        <div class="edge"></div>
+        <div class="chip-slot"></div>
+        <div class="chip" id="chip"></div>
+        <div class="num" id="num"></div>
+        <div class="lb lb1">CARDHOLDER</div><div class="lb lb2">VALID THRU</div>
+        <div class="nm" id="nm"></div>
+        <div class="ex" id="ex"></div>
+        <svg class="logo" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 4 L50 20 L27 36 L4 20 Z M27 12 L39 20 L27 28 L15 20 Z"/></svg>
+        <div class="shine"></div>
+      </div>
+      <div class="face back">
+        <div class="metal"></div>
+        <div class="wire"></div>
+        <div class="stripe"></div>
+        <div class="sign"></div>
+        <div class="cvc-slot"></div>
+        <div class="cvc" id="cvcOut"></div>
+        <div class="fine">THIS CARD IS FORGED BY CODE.<br>SPECIMEN · NOT A REAL CARD</div>
+      </div>
+    </div>
+  </div>
+
+  <form class="form" id="form" autocomplete="off" novalidate>
+    <label class="f full"><span>Card number</span>
+      <input id="number" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" aria-label="Card number">
+    </label>
+    <label class="f grow"><span>Name on card</span>
+      <input id="name" placeholder="Full name" maxlength="22" aria-label="Name on card">
+    </label>
+    <label class="f"><span>Expiry</span>
+      <input id="expiry" inputmode="numeric" placeholder="MM / YY" maxlength="5" aria-label="Expiry">
+    </label>
+    <label class="f"><span>CVC</span>
+      <input id="cvc" inputmode="numeric" placeholder="CVC" maxlength="4" aria-label="CVC">
+    </label>
+    <button type="submit" class="pay" id="pay" disabled>Complete your card</button>
+    <div class="row">
+      <button type="button" class="ghost" id="demo">⚡ Forge a demo card</button>
+      <button type="button" class="ghost" id="reset">Reset</button>
+    </div>
+    <p class="note">Concept demo · fictional card · nothing is sent anywhere. Don't type real card details.</p>
+  </form>
+</main>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="terminal" id="terminal">
+    <div class="screen" id="screen">$15.00<span>TAP TO PAY</span></div>
+    <div class="nfc" id="nfc">)))<i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
